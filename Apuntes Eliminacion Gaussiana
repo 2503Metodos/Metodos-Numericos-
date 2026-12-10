@@ -1,0 +1,251 @@
+¿Qué es el método de Gauss-Seidel?
+El método de Gauss-Seidel es un método numérico iterativo que se utiliza para resolver sistemas de ecuaciones lineales mediante aproximaciones sucesivas.
+En palabras sencillas, consiste en suponer valores iniciales y mejorarlos mediante cálculos repetidos hasta acercarnos a la solución correcta.
+Este método se encuentra en el capítulo 11, sección 11.2, página 241, del libro de Chapra y Canale.
+¿Cómo funciona?
+1. Ordenar: Escribir las ecuaciones y despejar cada incógnita.
+2. Iniciar: Asignar valores iniciales, generalmente cero.
+3. Sustituir: Calcular la primera incógnita.
+4. Actualizar: Utilizar inmediatamente el nuevo resultado para calcular la siguiente incógnita.
+5. Repetir: Continuar hasta alcanzar el error permitido.
+
+¿Para qué sirve en ingeniería automotriz?
+Permite resolver sistemas de ecuaciones relacionados con circuitos eléctricos, fuerzas en suspensiones y distribución de temperaturas en componentes del automóvil.
+Diferencia importante:
+- Eliminación gaussiana: elimina incógnitas mediante operaciones entre ecuaciones.
+- Jacobi: utiliza los valores de la iteración anterior.
+- Gauss-Seidel: utiliza inmediatamente los nuevos valores calculados.
+En conclusión: Gauss-Seidel permite encontrar soluciones aproximadas mediante cálculos repetitivos, aprovechando los resultados nuevos para mejorar cada iteración.
+
+
+
+ELIMINACION GAUSSIANA
+
+ALGORITMO:
+
+Algoritmo de eliminación gaussiana con pivoteo parcial
+
+1. Inicio: Iniciar el programa.
+2. Ingresar datos: Pedir al usuario el número de ecuaciones.
+3. Crear matriz: Solicitar los coeficientes y resultados de cada ecuación.
+4. Buscar pivote: Seleccionar el número de mayor valor absoluto en la columna.
+5. Verificar pivote: Comprobar que no sea prácticamente cero.
+6. Intercambiar filas: Colocar el mejor pivote en la posición correspondiente.
+7. Eliminación hacia adelante: Calcular factores y hacer ceros debajo del pivote.
+8. Repetir: Continuar hasta formar una matriz triangular superior.
+9. Sustitución hacia atrás: Calcular las incógnitas comenzando por la última.
+10. Mostrar resultados: Imprimir las soluciones con cuatro decimales.
+11. Fin: Terminar el programa.
+
+
+CÓDIGO:
+
+    # ELIMINACION HACIA ADELANTE
+    for i in range(n):
+
+        # Buscar el mejor pivote
+        pivote = max(range(i, n), key=lambda j: abs(A[j][i]))
+
+        if abs(A[pivote][i]) < 1e-12:
+            print("El sistema no tiene solucion unica.")
+            return
+
+        # Intercambiar filas
+        A[i], A[pivote] = A[pivote], A[i]
+
+        # Hacer ceros debajo del pivote
+        for j in range(i + 1, n):
+            factor = A[j][i] / A[i][i]
+
+            for k in range(i, n + 1):
+                A[j][k] -= factor * A[i][k]
+
+    # SUSTITUCION HACIA ATRAS
+    x = [0.0] * n
+
+    for i in range(n - 1, -1, -1):
+        suma = 0
+
+        for j in range(i + 1, n):
+            suma += A[i][j] * x[j]
+
+        x[i] = (A[i][n] - suma) / A[i][i]
+
+    # MOSTRAR RESULTADOS
+    print("\nRESULTADOS:")
+    for i in range(n):
+        print(f"x{i+1} = {x[i]:.4f}")
+
+
+# PROGRAMA PRINCIPAL
+while True:
+    try:
+        n = int(input("Numero de ecuaciones: "))
+        if n > 0:
+            break
+        print("Ingresa un numero mayor que cero.")
+    except ValueError:
+        print("Ingresa un numero entero valido.")
+
+A = []
+
+print("\nIngresa la matriz aumentada.")
+print("Escribe cada fila separada por espacios.")
+print("Incluye el resultado al final de cada fila.\n")
+
+for i in range(n):
+    while True:
+        try:
+            fila = list(map(float, input(f"Fila {i+1}: ").split()))
+
+            if len(fila) == n + 1:
+                A.append(fila)
+                break
+            else:
+                print(f"Debes ingresar {n+1} numeros.")
+
+        except ValueError:
+            print("Ingresa solamente numeros validos.")
+
+eliminacion_gaussiana(A, n)
+
+
+
+
+# Ejemplo de eliminación gaussiana en Python
+
+## Sistema de ecuaciones
+
+3x + 2y = 18  
+-x + 2y = 2
+
+## Datos ingresados por el usuario
+
+Numero de ecuaciones: 2
+
+Fila 1: 3 2 18  
+Fila 2: -1 2 2
+
+## Procedimiento del programa
+
+1. Recibe el número de ecuaciones.
+2. Solicita los valores de la matriz aumentada.
+3. Selecciona el mejor pivote.
+4. Realiza la eliminación hacia adelante.
+5. Aplica la sustitución hacia atrás.
+6. Muestra los resultados con cuatro decimales.
+
+## Resultados obtenidos
+
+x1 = 4.0000  
+x2 = 3.0000
+
+## Comprobación
+
+Primera ecuación:
+
+3(4) + 2(3) = 18  
+12 + 6 = 18 ✓
+
+Segunda ecuación:
+
+-(4) + 2(3) = 2  
+-4 + 6 = 2 ✓
+
+## Conclusión
+
+El usuario únicamente ingresó el número de ecuaciones y los valores de la matriz aumentada. El programa aplicó automáticamente el método de eliminación gaussiana con pivoteo parcial y obtuvo las soluciones correctas.
+
+
+
+
+# Ejemplo automotriz: Distribución del peso de un automóvil
+
+## 1. Planteamiento del problema
+
+Un ingeniero automotriz necesita determinar la fuerza que soportan los ejes delantero y trasero de un automóvil.
+
+Datos del vehículo:
+
+- Peso total: 12,000 N
+- Distancia entre ejes: 2.5 m
+- Centro de gravedad: 1 m detrás del eje delantero
+
+Se considera que el automóvil está en reposo sobre una superficie horizontal.
+
+Se desea calcular la fuerza que soporta cada eje utilizando el método de eliminación gaussiana en Python.
+
+## 2. Sistema de ecuaciones
+
+Definimos:
+
+x = Fuerza sobre el eje delantero (N)
+y = Fuerza sobre el eje trasero (N)
+
+Por equilibrio de fuerzas:
+
+x + y = 12000
+
+Por equilibrio de momentos respecto al eje delantero:
+
+2.5y = 12000
+
+Sistema:
+
+x + y = 12000
+0x + 2.5y = 12000
+
+## 3. Datos ingresados por el usuario en Python
+
+Numero de ecuaciones: 2
+
+Fila 1: 1 1 12000
+Fila 2: 0 2.5 12000
+
+## 4. Procedimiento del programa
+
+1. Recibe los valores de la matriz aumentada.
+2. Selecciona el pivote.
+3. Realiza la eliminación hacia adelante.
+4. Aplica la sustitución hacia atrás.
+5. Calcula las fuerzas de ambos ejes.
+
+## 5. Resultados obtenidos
+
+RESULTADOS:
+
+x1 = 7200.0000
+x2 = 4800.0000
+
+Eje delantero = 7200 N
+Eje trasero = 4800 N
+
+## 6. Comprobación
+
+Primera ecuación:
+
+7200 + 4800 = 12000 ✓
+
+Segunda ecuación:
+
+2.5(4800) = 12000 ✓
+
+## 7. Conclusión
+
+Mediante el método de eliminación gaussiana se determinó que el eje delantero soporta 7200 N y el eje trasero 4800 N.
+
+El usuario únicamente ingresó los valores de la matriz aumentada y el programa calculó automáticamente los resultados.
+
+Este procedimiento permite analizar la distribución estática de cargas de un automóvil, información útil para el estudio de suspensiones y el diseño de componentes automotrices.
+
+Referencia metodológica:
+Chapra y Canale. Métodos numéricos para ingenieros, 7.ª edición, capítulo 9.
+
+Ejemplo automotriz adaptado para fines educativos.
+
+
+
+
+
+
+Referencia: Chapra y Canale, Métodos numéricos para ingenieros, 7.ª edición, capítulo 9.
